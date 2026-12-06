@@ -1,0 +1,9 @@
+class Solution:
+    def findFinalValue(self, nums: list[int], original: int) -> int:
+        if original in nums:
+            num=original
+            while num in nums:
+                num=num*2
+            return num
+        else:
+            return original
