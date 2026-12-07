@@ -1,0 +1,13 @@
+class Solution:
+    def digitCount(self, num: str) -> bool:
+        flag=True
+        d={}
+        for i in num:
+            if i in d:
+                d[i]+=1
+            else:
+                d[i]=1
+        for i in range(len(num)):
+            if d.get(str(i), 0) != int(num[i]):
+                flag=False
+        return flag
