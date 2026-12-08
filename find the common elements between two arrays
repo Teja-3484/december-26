@@ -1,0 +1,47 @@
+# brute force search/ array
+class Solution:
+    def findIntersectionValues(self, nums1: List[int], nums2: List[int]) -> List[int]:
+        ans1=0
+        ans2=0
+        ans=[]
+        for i in range(len(nums1)):
+            if nums1[i] in nums2:
+                ans1+=1
+        ans.append(ans1)
+        for j in range(len(nums2)):
+            if nums2[j] in nums1:
+                ans2+=1
+        ans.append(ans2)
+        return ans
+
+        
+# hash table / array
+class Solution:
+    def findIntersectionValues(self, nums1: List[int], nums2: List[int]) -> List[int]:
+        ans1=0
+        ans2=0
+        ans=[]
+        d1={}
+        d2={}
+        for i in nums1:
+            if i in d1:
+                d1[i]+=1
+            else:
+                d1[i]=1 
+                
+        for j in nums2:
+            if j in d2:
+                d2[j]+=1
+            else:
+                d2[j]=1
+
+        for k,v in d1.items():
+            if k in d2:
+                ans1+=v
+        
+        for k,v in d2.items():
+            if k in d1:
+                ans2+=v
+        ans.append(ans1)
+        ans.append(ans2)
+        return ans
