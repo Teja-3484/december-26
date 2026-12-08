@@ -1,0 +1,19 @@
+class Solution:
+    def minimumAverageDifference(self, nums: list[int]) -> int:
+        m = float('inf')
+        idx = 0
+        s = 0
+        total = sum(nums)
+        L = len(nums)
+        for i in range(L):
+            n = i + 1
+            s += nums[i]
+            r = total - s
+            p = L - n
+            left = s // n
+            right = r // p if p > 0 else 0
+            avg = abs(left - right)
+            if avg < m:
+                m = avg
+                idx = i
+        return idx
