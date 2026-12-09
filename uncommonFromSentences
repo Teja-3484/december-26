@@ -1,0 +1,17 @@
+class Solution:
+    def uncommonFromSentences(self, s1: str, s2: str) -> list[str]:
+        k = s1.split(" ")
+        p = s2.split(" ")
+        d = {}
+        ans = []
+        for i in k + p:
+            d[i] = d.get(i, 0) + 1
+
+        for i in k:
+            if d.get(i, 0) == 1:
+                ans.append(i)
+
+        for i in p:
+            if d.get(i, 0) == 1:
+                ans.append(i)
+        return ans
