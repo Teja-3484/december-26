@@ -1,0 +1,18 @@
+class Solution:
+    def maxFreqSum(self, s: str) -> int:
+        d={}
+        vowel="aeiou"
+        con=0
+        m=float("-inf")
+        ans=0
+        for i in s:
+            if i in d:
+                d[i]+=1
+            else:
+                d[i]=1
+        for k,v in d.items():
+            if k in vowel and m<v:
+                ans+=v
+            elif k not in vowel and con<v:
+                ans+=v
+        return ans
