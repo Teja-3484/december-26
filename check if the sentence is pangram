@@ -1,0 +1,11 @@
+class Solution:
+    def checkIfPangram(self, sentence: str) -> bool:
+        d={}
+        ans="abcdefghijklmnopqrstuvwxyz"
+        for i in sentence:
+            if i not in d and i in ans:
+                d[i]=1
+        if len(d)!=26:
+            return False
+        
+        return True
